@@ -1,0 +1,35 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  antt:
+    name: AnTT fixtures and quickstart
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check shell entry points
+        run: |
+          bash -n scripts/bootstrap-linux.sh
+          bash -n scripts/smoke-rattle.sh
+      - name: Check accepted and rejected proof fixtures
+        working-directory: antt
+        run: |
+          rustc --version --verbose
+          cargo --version
+          cargo test --locked -p antt --test fixture_gate
+      - name: Check the quickstart proof
+        working-directory: antt
+        run: cargo run --locked -p antt -- check --no-cache docs/primer/src/Snippets.antt

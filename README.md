@@ -1,6 +1,10 @@
 # Rattle
 
-Research preview. Not maintained and not accepting contributions.
+An independent continuation of [Anthropic's Rattle research preview](https://github.com/anthropics/rattle). This fork starts with reproducible build instructions, executable smoke tests, and a quickstart for new contributors.
+
+[Quickstart](docs/quickstart.md) · [Build and test](docs/build.md)
+
+This edition of the README was adapted for the independent fork from the [original publication](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md).
 
 > [!WARNING]
 > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.
@@ -11,7 +15,7 @@ Rattle is a Rust-like, dependently-typed language with the following goals:
 - **Fast compilation**: Rattle aims for 10x faster debug builds than Rust and fast incremental builds, with less than 100ms from an edit to a binary in incremental mode.
 - **Fast binaries**: Rattle is as expressive as Rust and is suitable for low-level systems programming, from OS kernels and drivers to language runtimes to distributed systems. It has a fully verified, self-hosted O3 backend that is competitive with LLVM O3.
 
-We built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.
+Anthropic built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Rattle is designed to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations.
 
 This repository contains several major artifacts:
 
